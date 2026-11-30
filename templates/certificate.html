@@ -1,67 +1,231 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Student Certificate</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <title>Certificate of Achievement | Student Learning Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
     <style>
         body {
-            background: #f0f2f5;
+            background: #f5f7fc;
+            color: #1e293b;
             font-family: Georgia, serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #172554;
+            padding: 16px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: #ddd6fe;
+        }
+
+        .selection-card {
+            background: white;
+            max-width: 700px;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(23, 37, 84, 0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        .selection-card h3 {
+            color: #3730a3;
         }
 
         .certificate {
+            position: relative;
             background: white;
-            border: 12px double #c9a227;
-            padding: 40px;
+            border: 8px double #3730a3;
+            outline: 2px solid #7c3aed;
+            outline-offset: -17px;
+            padding: 55px 35px;
             text-align: center;
-            max-width: 900px;
-            margin: 40px auto;
-            box-shadow: 0 5px 20px #bbb;
+            max-width: 950px;
+            margin: 45px auto;
+            box-shadow: 0 10px 35px rgba(23, 37, 84, 0.12);
+            overflow-wrap: anywhere;
+        }
+
+        .certificate-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
         }
 
         .certificate h1 {
-            color: #b8860b;
-            font-size: 38px;
+            color: #172554;
+            font-size: 40px;
             font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: #7c3aed;
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        .certificate-divider {
+            width: 120px;
+            height: 4px;
+            background: #7c3aed;
+            border: none;
+            margin: 22px auto;
+            opacity: 1;
         }
 
         .student-name {
-            color: #123b75;
-            font-size: 32px;
+            color: #3730a3;
+            font-size: 34px;
             font-weight: bold;
-            border-bottom: 2px solid #c9a227;
+            border-bottom: 2px solid #7c3aed;
             display: inline-block;
-            padding: 5px 30px;
+            padding: 8px 30px;
+            max-width: 100%;
         }
 
         .course {
-            font-size: 24px;
-            color: #123b75;
+            font-size: 25px;
+            color: #172554;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .award-date {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .signature-area {
+            margin-top: 65px;
+        }
+
+        .signature-line {
+            border-top: 2px solid #3730a3;
+            padding-top: 12px;
+            color: #172554;
             font-weight: bold;
         }
 
+        .certificate-footer {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        .action-btn {
+            background: #3730a3;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 24px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-btn:hover {
+            background: #6d28d9;
+            color: white;
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #3730a3;
+            border: 2px solid #3730a3;
+            border-radius: 9px;
+            padding: 10px 24px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .secondary-btn:hover {
+            background: #ede9fe;
+            color: #3730a3;
+        }
+
+        @media (max-width: 576px) {
+            .certificate {
+                padding: 45px 20px;
+                margin: 25px auto;
+            }
+
+            .certificate h1 {
+                font-size: 28px;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+
+            .student-name {
+                font-size: 25px;
+                padding: 8px 10px;
+            }
+
+            .course {
+                font-size: 21px;
+            }
+        }
+
         @media print {
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+
             body {
                 background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .navbar,
+            .no-print {
+                display: none !important;
             }
 
             .certificate {
                 box-shadow: none;
-                margin: 0;
+                margin: 0 auto;
                 max-width: none;
-                min-height: 95vh;
+                min-height: 175mm;
+                border: 8px double #3730a3;
+                outline: 2px solid #7c3aed;
+                outline-offset: -17px;
+                padding: 35px 25px;
+                break-inside: avoid;
             }
 
-            .no-print {
-                display: none !important;
+            .signature-area {
+                margin-top: 35px;
+            }
+
+            .certificate-footer {
+                margin-top: 20px;
             }
         }
     </style>
@@ -69,14 +233,92 @@
 
 <body>
 
-<div class="container">
+<nav class="navbar no-print">
+    <div class="container d-flex justify-content-between align-items-center">
+
+        <a class="navbar-brand" href="/">
+            🎓 Student Learning Portal
+        </a>
+
+        {% if is_teacher %}
+            <a href="{% url 'teacher_dashboard' %}" class="secondary-btn">
+                ← Dashboard
+            </a>
+        {% else %}
+            <a href="{% url 'student_dashboard' %}" class="secondary-btn">
+                ← Dashboard
+            </a>
+        {% endif %}
+
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- TEACHER: SELECT STUDENT -->
+    {% if is_teacher %}
+
+    <div class="selection-card no-print">
+
+        <h3 class="mb-3">🎓 Generate Student Certificate</h3>
+
+        <p class="text-muted">
+            Select a student and enter the course name to generate a certificate.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Student</label>
+
+                <select name="student_id" class="form-select" required>
+                    <option value="">Choose a student</option>
+
+                    {% for s in students %}
+                    <option value="{{ s.id }}"
+                        {% if student and student.id == s.id %}selected{% endif %}>
+                        {{ s.full_name }} - {{ s.usn }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Course Name</label>
+
+                <input type="text"
+                       name="course"
+                       class="form-control"
+                       value="{{ course }}"
+                       placeholder="Example: Python Programming"
+                       required>
+            </div>
+
+            <button type="submit" class="action-btn">
+                Generate Certificate
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- CERTIFICATE -->
+    {% if student %}
 
     <div class="certificate">
 
-        <h1>🏆 CERTIFICATE</h1>
-        <h3 class="text-secondary">OF ACHIEVEMENT</h3>
+        <div class="certificate-icon">🏆</div>
 
-        <hr>
+        <h1>CERTIFICATE</h1>
+
+        <h3 class="subtitle">OF ACHIEVEMENT</h3>
+
+        <hr class="certificate-divider">
 
         <p class="mt-4 fs-5">
             This certificate is proudly presented to
@@ -87,42 +329,68 @@
         </h2>
 
         <p class="mt-4 fs-5">
-            For completing the learning course
+            In recognition of completing the learning course
         </p>
 
         <p class="course">
             {{ course|default:"Student Learning Program" }}
         </p>
 
-        <p class="mt-4">
+        <p class="award-date mt-4">
             Awarded on {{ date|date:"d F Y" }}
         </p>
 
-        <div class="row mt-5">
-            <div class="col-6">
-                <hr>
-                <p>Student</p>
+        <div class="row signature-area">
+
+            <div class="col-6 px-3">
+                <div class="signature-line">
+                    Student
+                </div>
             </div>
-            <div class="col-6">
-                <hr>
-                <p>AI Student Learning Portal</p>
+
+            <div class="col-6 px-3">
+                <div class="signature-line">
+                    Student Learning Portal
+                </div>
             </div>
+
+        </div>
+
+        <div class="certificate-footer">
+            STUDENT LEARNING PORTAL · LEARN · PRACTICE · ACHIEVE
         </div>
 
     </div>
 
     <div class="text-center mb-5 no-print">
-        <button class="btn btn-success btn-lg"
-                onclick="window.print()">
-            Download Certificate / Print
+
+        <button class="action-btn me-2 mb-2"
+                onclick="window.print()"
+                type="button">
+            🖨️ Download / Print Certificate
         </button>
 
-        <a href="/dashboard/" class="btn btn-primary btn-lg">
-            Dashboard
-        </a>
+        {% if is_teacher %}
+            <a href="{% url 'teacher_dashboard' %}" class="secondary-btn mb-2">
+                ← Dashboard
+            </a>
+        {% else %}
+            <a href="{% url 'student_dashboard' %}" class="secondary-btn mb-2">
+                ← Dashboard
+            </a>
+        {% endif %}
+
     </div>
 
-</div>
+    {% elif not is_teacher %}
+
+    <div class="alert alert-info text-center mt-5">
+        Your certificate is not available yet.
+    </div>
+
+    {% endif %}
+
+</main>
 
 </body>
 </html>

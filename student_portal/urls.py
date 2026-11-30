@@ -1,6 +1,6 @@
+
 from django.contrib import admin
 from django.urls import path
-
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -16,107 +16,54 @@ from accounts.views import (
     pdf_qa,
     assignment,
     attendance,
-     progress,
+    progress,
     certificate,
     leaderboard,
+    teacher_login,
+    teacher_dashboard,
+    promote_students,
 )
 
-
 urlpatterns = [
+    # Admin
+    path('admin/', admin.site.urls),
 
-    path(
-        'admin/',
-        admin.site.urls
-    ),
-    path(
-    'certificate/',
-    certificate,
-    name='certificate'
-),
+    # Home
+    path('', home, name='home'),
 
-    path(
-    'leaderboard/',
-    leaderboard,
-    name='leaderboard'
-),
+    # Student Registration and Login
+    path('register/', student_register, name='student_register'),
+    path('login/', student_login, name='student_login'),
 
-    path(
-        'pdf-qa/',
-        pdf_qa,
-        name='pdf_qa'
-    ),
+    # Teacher Login and Dashboard
+    path('teacher-login/', teacher_login, name='teacher_login'),
+    path('teacher-dashboard/', teacher_dashboard, name='teacher_dashboard'),
 
-    path(
-        'assignment/',
-        assignment,
-        name='assignment'
-    ),
+    # Semester Promotion
+    path('promote-students/', promote_students, name='promote_students'),
 
-    path(
-    'progress/',
-    progress,
-    name='progress'
-),
-    path(
-        'attendance/',
-        attendance,
-        name='attendance'
-    ),
+    # Student Dashboard and Logout
+    path('dashboard/', student_dashboard, name='student_dashboard'),
+    path('logout/', student_logout, name='student_logout'),
 
-    path(
-        '',
-        home,
-        name='home'
-    ),
+    # AI Features
+    path('chatbot/', chatbot, name='chatbot'),
+    path('study-materials/', study_materials, name='study_materials'),
+    path('quiz/', quiz, name='quiz'),
+    path('pdf-qa/', pdf_qa, name='pdf_qa'),
 
-    path(
-        'register/',
-        student_register,
-        name='student_register'
-    ),
+    # Student Activities
+    path('assignment/', assignment, name='assignment'),
+    path('attendance/', attendance, name='attendance'),
+    path('progress/', progress, name='progress'),
 
-    path(
-        'login/',
-        student_login,
-        name='student_login'
-    ),
-
-    path(
-        'dashboard/',
-        student_dashboard,
-        name='student_dashboard'
-    ),
-
-    path(
-        'logout/',
-        student_logout,
-        name='student_logout'
-    ),
-
-    path(
-        'chatbot/',
-        chatbot,
-        name='chatbot'
-    ),
-
-    path(
-        'study-materials/',
-        study_materials,
-        name='study_materials'
-    ),
-
-    path(
-        'quiz/',
-        quiz,
-        name='quiz'
-    ),
-
+    # Certificate and Leaderboard
+    path('certificate/', certificate, name='certificate'),
+    path('leaderboard/', leaderboard, name='leaderboard'),
 ]
-
 
 # Serve uploaded files during development
 if settings.DEBUG:
-
     urlpatterns += static(
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT

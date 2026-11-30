@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -20,7 +19,7 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,192.168.1.35"
+        "localhost,127.0.0.1,172.22.221.210"
     ).split(",")
     if host.strip()
 ]
@@ -28,7 +27,8 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
-        "DJANGO_CSRF_TRUSTED_ORIGINS", ""
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "http://localhost:9000,http://127.0.0.1:9000,http://172.22.221.210:9000"
     ).split(",")
     if origin.strip()
 ]
@@ -88,8 +88,6 @@ WSGI_APPLICATION = "student_portal.wsgi.application"
 
 
 # Database
-# SQLite for local development.
-# We will configure the hosted database separately.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -127,8 +125,15 @@ USE_TZ = True
 
 # Static files
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+STATIC_ROOT = BASE_DIR / "static_root"
+
+
+# File storage configuration
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",

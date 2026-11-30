@@ -1,237 +1,384 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>AI Quiz Generator | Student Learning Portal</title>
 
-    <title>AI Quiz Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
+        body {
+            margin: 0;
+            background: #f5f7fc;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+        }
+
+        .custom-navbar {
+            background: linear-gradient(135deg, #172554, #3730a3);
+            padding: 16px 0;
+        }
+
+        .brand-title {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: white;
+            color: #3730a3;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .page-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .page-title {
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .page-description {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .custom-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(23, 37, 84, 0.06);
+        }
+
+        .card-heading {
+            background: linear-gradient(135deg, #172554, #3730a3);
+            color: white;
+            padding: 18px 22px;
+        }
+
+        .card-heading h4 {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .custom-card-body {
+            padding: 25px;
+        }
+
+        .form-label {
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .form-control {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+        }
+
+        .form-control:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.13);
+        }
+
+        .purple-btn {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .purple-btn:hover {
+            background: #5b21b6;
+            color: white;
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #7c3aed;
+            border-radius: 11px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #6d28d9;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            color: #172554;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .form-check {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 12px 12px 38px;
+            margin-bottom: 10px;
+        }
+
+        .form-check:has(input:checked) {
+            background: #f5f3ff;
+            border-color: #a78bfa;
+        }
+
+        .form-check-input {
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #7c3aed;
+            border-color: #7c3aed;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            display: block;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .result-title {
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .score {
+            color: #6d28d9;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .success-message {
+            background: #f5f3ff;
+            color: #5b21b6;
+            border: 1px solid #ddd6fe;
+            padding: 14px;
+            border-radius: 9px;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 576px) {
+            .brand-title {
+                font-size: 15px;
+            }
+
+            .back-btn {
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+
+            .custom-card-body {
+                padding: 17px;
+            }
+
+            .question-card {
+                padding: 16px;
+            }
+
+            .purple-btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
+<body>
 
-<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="custom-navbar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
 
+            <a href="/" class="brand-title">
+                🎓 Student Learning Portal
+            </a>
 
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-dark bg-primary">
-
-    <div class="container">
-
-        <span class="navbar-brand">
-            🎓 AI-Powered Student Learning Portal
-        </span>
-
-        <a
-            href="{% url 'student_dashboard' %}"
-            class="btn btn-light"
-        >
-            Back to Dashboard
-        </a>
-
-    </div>
-
-</nav>
-
-
-<!-- MAIN CONTENT -->
-
-<div class="container mt-5">
-
-
-    <div class="text-center mb-4">
-
-        <h2>
-            📝 AI Quiz Generator
-        </h2>
-
-        <p class="text-muted">
-            Enter a topic and let AI generate a quiz for you.
-        </p>
-
-    </div>
-
-
-    <!-- QUIZ GENERATOR -->
-
-    <div class="card shadow mb-4">
-
-        <div class="card-body">
-
-            <form
-                method="POST"
-                action="{% url 'quiz' %}"
-            >
-
-                {% csrf_token %}
-
-                <div class="mb-3">
-
-                    <label
-                        for="topic"
-                        class="form-label"
-                    >
-                        Enter Quiz Topic
-                    </label>
-
-                    <input
-                        type="text"
-                        name="topic"
-                        id="topic"
-                        class="form-control"
-                        placeholder="Example: Python, DBMS, Data Structures"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="text-center">
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                    >
-                        🤖 Generate Quiz
-                    </button>
-
-                </div>
-
-            </form>
+            <a href="{% url 'student_dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
 
         </div>
+    </nav>
 
-    </div>
+    <main class="container page-container">
 
+        <!-- Page heading -->
+        <div class="text-center mb-5">
+            <h1 class="page-title">📝 AI Quiz Generator</h1>
 
-    <!-- ERROR MESSAGE -->
-
-    {% if error %}
-
-        <div class="alert alert-danger">
-
-            {{ error }}
-
+            <p class="page-description">
+                Choose a topic, test your knowledge, and improve your skills.
+            </p>
         </div>
 
-    {% endif %}
+        <!-- Quiz generator -->
+        <section class="custom-card">
 
-
-    <!-- QUIZ RESULT -->
-
-    {% if submitted %}
-
-        <div class="card shadow mb-4">
-
-            <div class="card-body text-center">
-
-                <h3>
-                    🎉 Quiz Completed!
-                </h3>
-
-                <h2 class="text-success mt-3">
-                    Your Score: {{ score }} / 5
-                </h2>
-
-                {% if score == 5 %}
-
-                    <p class="text-success">
-                        Excellent! 🌟
-                    </p>
-
-                {% elif score >= 3 %}
-
-                    <p class="text-primary">
-                        Good job! 👍
-                    </p>
-
-                {% else %}
-
-                    <p class="text-warning">
-                        Keep practicing! 📚
-                    </p>
-
-                {% endif %}
-
-                <a
-                    href="{% url 'quiz' %}"
-                    class="btn btn-primary mt-2"
-                >
-                    🔄 Generate New Quiz
-                </a>
-
+            <div class="card-heading">
+                <h4>✨ Create Your Quiz</h4>
             </div>
 
-        </div>
+            <div class="custom-card-body">
 
-    {% endif %}
-
-
-    <!-- GENERATED QUIZ -->
-
-    {% if quiz_data and not submitted %}
-
-        <div class="card shadow">
-
-            <div class="card-header bg-success text-white">
-
-                <h4 class="mb-0">
-                    📝 Your AI Generated Quiz
-                </h4>
-
-            </div>
-
-
-            <div class="card-body">
-
-                <form
-                    method="POST"
-                    action="{% url 'quiz' %}"
-                >
-
+                <form method="POST" action="{% url 'quiz' %}">
                     {% csrf_token %}
 
-                    <input
-                        type="hidden"
-                        name="action"
-                        value="submit_quiz"
-                    >
+                    <div class="mb-4">
+                        <label for="topic" class="form-label">
+                            Enter Quiz Topic
+                        </label>
 
+                        <input
+                            type="text"
+                            name="topic"
+                            id="topic"
+                            class="form-control"
+                            placeholder="Example: Python, DBMS, Data Structures"
+                            required
+                        >
+                    </div>
 
-                    {% for question in quiz_data.questions %}
+                    <div class="d-grid">
+                        <button type="submit" class="purple-btn">
+                            🤖 Generate Quiz
+                        </button>
+                    </div>
+                </form>
 
-                        <div class="card mb-4">
+            </div>
+        </section>
 
-                            <div class="card-body">
+        <!-- Error message -->
+        {% if error %}
+            <div class="error-message">
+                <strong>⚠️ Something went wrong:</strong>
+                {{ error }}
+            </div>
+        {% endif %}
 
-                                <h5>
-                                    Question {{ forloop.counter }}
-                                </h5>
+        <!-- Quiz result -->
+        {% if submitted %}
 
+            <section class="custom-card">
+                <div class="result-card">
 
-                                <p>
+                    <h2 class="result-title">🎉 Quiz Completed!</h2>
 
-                                    <strong>
-                                        {{ question.question }}
-                                    </strong>
+                    <div class="score">
+                        Your Score: {{ score }} / 5
+                    </div>
 
+                    {% if score == 5 %}
+                        <p class="success-message">
+                            Excellent! 🌟 You answered all questions correctly.
+                        </p>
+                    {% elif score >= 3 %}
+                        <p class="success-message">
+                            Good job! 👍 Keep improving your skills.
+                        </p>
+                    {% else %}
+                        <p class="success-message">
+                            Keep practicing! 📚 Every attempt helps you learn.
+                        </p>
+                    {% endif %}
+
+                    <a href="{% url 'quiz' %}" class="purple-btn mt-3">
+                        🔄 Generate New Quiz
+                    </a>
+
+                </div>
+            </section>
+
+        {% endif %}
+
+        <!-- Generated quiz -->
+        {% if quiz_data and not submitted %}
+
+            <section class="custom-card">
+
+                <div class="card-heading">
+                    <h4>📝 Your AI-Generated Quiz</h4>
+                </div>
+
+                <div class="custom-card-body">
+
+                    <form method="POST" action="{% url 'quiz' %}">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="action"
+                            value="submit_quiz"
+                        >
+
+                        {% for question in quiz_data.questions %}
+
+                            <div class="question-card">
+
+                                <div class="question-number">
+                                    QUESTION {{ forloop.counter }}
+                                </div>
+
+                                <p class="question-text">
+                                    {{ question.question }}
                                 </p>
-
 
                                 {% for option in question.options %}
 
-                                    <div class="form-check mb-2">
+                                    <div class="form-check">
 
                                         <input
                                             class="form-check-input"
@@ -255,34 +402,26 @@
 
                             </div>
 
+                        {% endfor %}
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="purple-btn">
+                                ✅ Submit Quiz
+                            </button>
                         </div>
 
-                    {% endfor %}
+                    </form>
 
+                </div>
+            </section>
 
-                    <div class="text-center">
+        {% endif %}
 
-                        <button
-                            type="submit"
-                            class="btn btn-success"
-                        >
-                            ✅ Submit Quiz
-                        </button>
+        <footer>
+            Student Learning Portal · Learn · Practice · Grow
+        </footer>
 
-                    </div>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    {% endif %}
-
-
-</div>
-
+    </main>
 
 </body>
-
 </html>

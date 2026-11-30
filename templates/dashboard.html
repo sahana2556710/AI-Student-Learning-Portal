@@ -1,96 +1,92 @@
-
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Portal</title>
 
-    <title>Student Dashboard</title>
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         body {
-            background-color: #f4f7fb;
-            margin: 0;
-            padding: 0;
+            background: #f5f7fc;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
         }
 
-        .navbar {
-            background-color: #0d6efd;
+        .dashboard-navbar {
+            background: linear-gradient(135deg, #172554, #3730a3);
+            padding: 14px 0;
         }
 
         .navbar-brand {
-            font-weight: bold;
-            white-space: normal;
+            color: white !important;
+            font-weight: 700;
+            font-size: 19px;
         }
 
         .page-title {
-            color: #164b8b;
-            font-weight: bold;
+            color: #172554;
+            font-weight: 750;
+        }
+
+        .welcome-text {
+            color: #64748b;
         }
 
         .feature-card {
-            border: 1px solid #ddd;
-            border-radius: 12px;
             background: white;
-            min-height: 170px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            min-height: 190px;
             height: 100%;
-            transition: transform 0.2s;
+            padding: 24px !important;
+            box-shadow: 0 4px 14px rgba(23, 37, 84, 0.04);
+            transition: 0.25s;
         }
 
         .feature-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(23, 37, 84, 0.12);
         }
 
         .feature-card h4 {
+            color: #172554;
             font-size: 20px;
-            margin-bottom: 10px;
+            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .feature-card p {
-            color: #6c757d;
+            color: #64748b;
             font-size: 14px;
             flex-grow: 1;
         }
 
         .feature-card .btn {
             width: 100%;
+            padding: 10px;
+            border-radius: 9px;
+            background: #7c3aed;
+            border: 1px solid #7c3aed;
+            color: white;
+            font-weight: 600;
+        }
+
+        .feature-card .btn:hover {
+            background: #5b21b6;
+            border-color: #5b21b6;
+            color: white;
         }
 
         @media (max-width: 576px) {
-            .navbar .container {
-                gap: 10px;
-            }
-
             .navbar-brand {
-                font-size: 16px;
-                max-width: 75%;
-            }
-
-            .navbar .btn {
-                font-size: 13px;
-                padding: 6px 10px;
+                font-size: 15px;
             }
 
             .page-title {
                 font-size: 23px;
-            }
-
-            .feature-card {
-                min-height: 150px;
-            }
-
-            .feature-card h4 {
-                font-size: 18px;
-            }
-
-            .container {
-                padding-left: 16px;
-                padding-right: 16px;
             }
         }
     </style>
@@ -98,128 +94,96 @@
 
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-dark">
+<nav class="navbar navbar-dark dashboard-navbar">
     <div class="container">
         <a class="navbar-brand" href="/dashboard/">
-            🎓 AI-Powered Student Learning Portal
+            🎓 Student Learning Portal
         </a>
-
-        <a href="/logout/" class="btn btn-light">
-            Logout
-        </a>
+        <a href="/logout/" class="btn btn-light">Logout</a>
     </div>
 </nav>
 
-<!-- Dashboard -->
 <div class="container mt-5 mb-5">
 
     <h2 class="text-center page-title mb-3">
         Welcome, {{ name }}!
     </h2>
 
-    <p class="text-center text-muted mb-4">
+    <p class="text-center welcome-text mb-4">
         Explore your learning tools and track your progress.
     </p>
 
     <div class="row g-4">
 
-        <!-- AI Chatbot -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>🤖 AI Chatbot</h4>
                 <p>Ask questions and get help from AI.</p>
-                <a href="/chatbot/" class="btn btn-primary">
-                    Ask AI
-                </a>
+                <a href="/chatbot/" class="btn">Ask AI</a>
             </div>
         </div>
 
-        <!-- Study Materials -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>📚 Study Materials</h4>
                 <p>Access your study notes and materials.</p>
-                <a href="/study-materials/" class="btn btn-success">
-                    Study Materials
-                </a>
+                <a href="/study-materials/" class="btn">Study Materials</a>
             </div>
         </div>
 
-        <!-- Quiz -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>📝 Quiz</h4>
                 <p>Test your knowledge with AI-generated quizzes.</p>
-                <a href="/quiz/" class="btn btn-warning">
-                    Take Quiz
-                </a>
+                <a href="/quiz/" class="btn">Take Quiz</a>
             </div>
         </div>
 
-        <!-- Progress -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>📊 My Progress</h4>
                 <p>Track your learning progress and performance.</p>
-                <a href="/progress/" class="btn btn-info">
-                    View Progress
-                </a>
+                <a href="/progress/" class="btn">View Progress</a>
             </div>
         </div>
 
-        <!-- Assignment -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>📥 Assignment</h4>
                 <p>Upload and submit your assignments.</p>
-                <a href="/assignment/" class="btn btn-secondary">
-                    Submit Assignment
-                </a>
+                <a href="/assignment/" class="btn">Submit Assignment</a>
             </div>
         </div>
 
-        <!-- Attendance -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>🗓️ Attendance</h4>
                 <p>View your attendance records.</p>
-                <a href="/attendance/" class="btn btn-dark">
-                    View Attendance
-                </a>
+                <a href="/attendance/" class="btn">View Attendance</a>
             </div>
         </div>
 
-        <!-- PDF Question Answering -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>📄 PDF Question Answering</h4>
                 <p>Upload a PDF and ask questions about it using AI.</p>
-                <a href="/pdf-qa/" class="btn btn-outline-primary">
-                    Ask Questions
-                </a>
+                <a href="/pdf-qa/" class="btn">Ask Questions</a>
             </div>
         </div>
 
-        <!-- Certificate -->
         <div class="col-12 col-md-6">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>🏆 Certificate</h4>
                 <p>Generate and download your learning certificate.</p>
-                <a href="/certificate/" class="btn btn-success">
-                    Generate Certificate
-                </a>
+                <a href="/certificate/" class="btn">Generate Certificate</a>
             </div>
         </div>
 
-        <!-- Leaderboard -->
         <div class="col-12 col-md-6 mx-auto">
-            <div class="card feature-card shadow-sm text-center p-4 d-flex">
+            <div class="card feature-card text-center d-flex">
                 <h4>🏆 Leaderboard</h4>
                 <p>View student rankings and scores.</p>
-                <a href="/leaderboard/" class="btn btn-primary">
-                    View Leaderboard
-                </a>
+                <a href="/leaderboard/" class="btn">View Leaderboard</a>
             </div>
         </div>
 
