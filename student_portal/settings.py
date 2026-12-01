@@ -88,6 +88,7 @@ WSGI_APPLICATION = "student_portal.wsgi.application"
 
 
 # Database
+
 import dj_database_url
 
 DATABASES = {
@@ -97,6 +98,7 @@ DATABASES = {
         ssl_require=not DEBUG,
     )
 }
+
 
 
 # Password validation
