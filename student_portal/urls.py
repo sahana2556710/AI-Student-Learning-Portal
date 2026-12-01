@@ -22,13 +22,11 @@ from accounts.views import (
     teacher_login,
     teacher_dashboard,
     promote_students,
-    create_live_admin,
 )
 
 urlpatterns = [
     # Admin
     path('admin/', admin.site.urls),
-    path('create-live-admin/', create_live_admin),
 
     # Home
     path('', home, name='home'),

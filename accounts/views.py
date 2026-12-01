@@ -1,3 +1,4 @@
+
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Student, Note, Assignment, Attendance, Progress
@@ -7,6 +8,7 @@ from groq import Groq
 
 import json
 import os
+
 
 from django.http import HttpResponse
 from django.contrib.auth import get_user_model
@@ -1006,46 +1008,3 @@ def promote_students(request):
     })
 import secrets
 from django.middleware.csrf import get_token
-
-
-def create_live_admin(request):
-    if request.method == "GET":
-        csrf = get_token(request)
-        return HttpResponse(f"""
-            <h2>Create Website Admin</h2>
-            <form method="POST">
-                <input type="hidden" name="csrfmiddlewaretoken" value="{csrf}">
-                <input name="setup_token" placeholder="Setup token" required><br><br>
-                <input name="username" placeholder="Admin username" required><br><br>
-                <input name="email" type="email" placeholder="Email"><br><br>
-                <input name="password" type="password" placeholder="Strong password" required><br><br>
-                <button type="submit">Create Admin</button>
-            </form>
-        """)
-
-    expected_token = os.environ.get("ADMIN_SETUP_TOKEN", "")
-    supplied_token = request.POST.get("setup_token", "")
-
-    if not expected_token or not secrets.compare_digest(
-        supplied_token, expected_token
-    ):
-        return HttpResponse("Invalid setup token.", status=403)
-
-    User = get_user_model()
-    username = request.POST.get("username", "").strip()
-    email = request.POST.get("email", "").strip()
-    password = request.POST.get("password", "")
-
-    if not username or not password:
-        return HttpResponse("Username and password are required.", status=400)
-
-    if User.objects.filter(username=username).exists():
-        return HttpResponse("This username already exists.")
-
-    User.objects.create_superuser(
-        username=username,
-        email=email,
-        password=password
-    )
-
-    return HttpResponse("Admin created successfully. Remove this setup page now.")
