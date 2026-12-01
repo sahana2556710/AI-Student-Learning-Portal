@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Student, Note, Assignment, Attendance, Progress
@@ -835,31 +834,33 @@ from .models import Teacher
 
 
 # Teacher Login
+
 def teacher_login(request):
     error = None
 
     if request.method == "POST":
-        email = request.POST.get("email")
-        password = request.POST.get("password")
+        email = request.POST.get("email", "").strip()
+        password = request.POST.get("password", "")
 
         try:
             teacher = Teacher.objects.get(email=email)
+            print("RENDER: TEACHER FOUND")
 
             if check_password(password, teacher.password):
+                print("RENDER: PASSWORD MATCH")
 
-                # Clear previous student or teacher session
                 request.session.flush()
-
-                # Create fresh teacher session
                 request.session["teacher_id"] = teacher.id
                 request.session["teacher_name"] = teacher.full_name
 
                 return redirect("teacher_dashboard")
 
             else:
+                print("RENDER: PASSWORD DOES NOT MATCH")
                 error = "Invalid email or password."
 
         except Teacher.DoesNotExist:
+            print("RENDER: TEACHER NOT FOUND")
             error = "Invalid email or password."
 
     return render(
