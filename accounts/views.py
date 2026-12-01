@@ -18,43 +18,47 @@ def student_register(request):
 
     if request.method == "POST":
 
-        full_name = request.POST.get("full_name")
-        usn = request.POST.get("usn")
-        email = request.POST.get("email")
-        department = request.POST.get("department")
+        full_name = request.POST.get("full_name", "").strip()
+        usn = request.POST.get("usn", "").strip()
+        email = request.POST.get("email", "").strip()
+        department = request.POST.get("department", "").strip()
         semester = request.POST.get("semester")
-        password = request.POST.get("password")
+        password = request.POST.get("password", "")
 
-        if Student.objects.filter(email=email).exists():
-
-            messages.error(
-                request,
-                "Email already registered."
-            )
-
+        if not all([full_name, usn, email, department, semester, password]):
+            messages.error(request, "Please fill all fields.")
             return redirect("student_register")
 
-        Student.objects.create(
-            full_name=full_name,
-            usn=usn,
-            email=email,
-            department=department,
-            semester=semester,
-            password=password
-        )
+        if Student.objects.filter(email=email).exists():
+            messages.error(request, "Email already registered.")
+            return redirect("student_register")
 
-        messages.success(
-            request,
-            "Registration successful! Please login."
-        )
+        if Student.objects.filter(usn=usn).exists():
+            messages.error(request, "USN already registered.")
+            return redirect("student_register")
 
-        return redirect("student_login")
+        try:
+            Student.objects.create(
+                full_name=full_name,
+                usn=usn,
+                email=email,
+                department=department,
+                semester=int(semester),
+                password=password
+            )
 
-    return render(
-        request,
-        "register.html"
-    )
+            messages.success(
+                request,
+                "Registration successful! Please login."
+            )
 
+            return redirect("student_login")
+
+        except (ValueError, TypeError):
+            messages.error(request, "Please enter a valid semester.")
+            return redirect("student_register")
+
+    return render(request, "register.html")
 
 
 # Student Login
